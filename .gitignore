@@ -1,0 +1,21 @@
+# 비밀값
+.env
+.env.*
+!.env.example
+
+# Claude Code 개인 설정
+.claude/settings.local.json
+
+# 의존성·빌드
+node_modules/
+dist/
+build/
+__pycache__/
+.venv/
+venv/
+
+# OS·에디터
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
