@@ -4,7 +4,7 @@
 - 기말 프로젝트(개인): **길찾기 도움 서비스** (구체적인 대상과 문제는 PRD 작성 중에 정한다)
 - 과제 원문: [프로젝트 내용.md](프로젝트 내용.md). 평가 기준이 헷갈리면 이 문서를 다시 확인한다.
 - 구성: 프런트엔드 + 서버 + DB (개인은 권장 사항이지만 세 가지 모두 연결하는 것을 목표로 한다)
-- 기술 스택: **미정** (PRD가 끝난 뒤 정하고 아래 "기술 스택 / 실행 방법"에 채운다)
+- 기술 스택: React + Vite / Express + pg / PostgreSQL — 배포는 Vercel / Render / Neon (아래 "기술 스택 / 실행 방법")
 
 ## 진행 순서
 1. **PRD**
@@ -102,5 +102,16 @@
 - 로그인 기능을 만들면 평가용 테스트 계정을 PRD나 README에 정리한다.
 
 ## 기술 스택 / 실행 방법
-<!-- PRD가 끝나면 채운다: 프런트엔드, 서버, DB, 지도 API, 배포 플랫폼, 로컬 실행 명령 -->
-- 미정
+수업 12주차 `deploy-lab`(C:/NS/12주차/deploy-lab)과 같은 구조와 명령을 따른다.
+
+| 구성 | 로컬 | 배포 |
+|---|---|---|
+| 화면 `apps/web` | React + Vite (:5173) | Vercel |
+| 서버 `apps/server` | Express + pg (:3000) | Render |
+| DB | PostgreSQL (Docker) + Adminer | Neon |
+
+- 사진은 DB(`bytea`)에 저장한다. 한 장 최대 1MB. Render 디스크에 파일로 저장하지 않는다 (재시작 시 사라짐)
+- 관리자 확인은 서버 환경변수 `ADMIN_PASSWORD`로 한다. 화면 코드나 `VITE_` 변수에 넣지 않는다
+- 외부 DB 접속 문자열은 `apps/server/.env.cloud.local`에만 둔다
+- 실행 명령 (구현 후 확정): `docker compose up -d --wait` → `npm run migrate` → `npm run server` / `npm run web`
+- 점검 경로: `GET /health`, `GET /db-check`
