@@ -17,7 +17,7 @@
 | 화면 설계 | [docs/기획/화면.md](docs/기획/화면.md) | 작성 전 |
 | 개발 스펙 | [docs/02_spec.md](docs/02_spec.md) | 확정 (F-01~F-04) |
 | 구현·배포 | `apps/` | 로컬 구현 완료 (임시 데이터), 배포 전 |
-| 스터디 | [docs/03_study.md](docs/03_study.md) | 작성 전 |
+| 스터디 | [docs/03_study.md](docs/03_study.md) | 작성함 (S-01~S-04) |
 | 회고 | [docs/04_retro.md](docs/04_retro.md) | 작성 전 |
 
 ## 서비스 구성
