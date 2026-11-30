@@ -1,0 +1,35 @@
+# 로컬 개발용 DB와 Adminer. 수업 deploy-lab과 같은 구성이다.
+# 실행: docker compose up -d --wait   /   확인: docker compose ps
+services:
+  db:
+    image: postgres:17-alpine
+    # 로컬 전용 값이다. Neon 등 외부 DB에는 절대 같은 비밀번호를 쓰지 않는다.
+    # apps/server/.env 의 DATABASE_URL과 맞아야 한다.
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: lab-local-only
+      POSTGRES_DB: transfer
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab -d transfer"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # 브라우저에서 DB 보기: http://localhost:8080
+  # 로그인: PostgreSQL / 서버 db / 사용자 lab / 비밀번호 lab-local-only / DB transfer
+  adminer:
+    image: adminer:5
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+    ports:
+      - "127.0.0.1:${ADMINER_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  dbdata:

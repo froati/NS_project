@@ -1,0 +1,17 @@
+{
+  "name": "seoul-transfer-guide",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "web": "npm run dev --prefix apps/web",
+    "server": "npm run dev --prefix apps/server",
+    "migrate": "npm run db:migrate --prefix apps/server",
+    "seed:sample": "npm run seed:sample --prefix apps/server",
+    "check:api": "npm run check:api --prefix apps/server --",
+    "new-migration": "node apps/server/new-migration.js",
+    "test": "npm test --prefix apps/server"
+  },
+  "engines": {
+    "node": ">=22.12 <27"
+  }
+}

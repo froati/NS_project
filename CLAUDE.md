@@ -113,5 +113,8 @@
 - 사진은 DB(`bytea`)에 저장한다. 한 장 최대 1MB. Render 디스크에 파일로 저장하지 않는다 (재시작 시 사라짐)
 - 관리자 확인은 서버 환경변수 `ADMIN_PASSWORD`로 한다. 화면 코드나 `VITE_` 변수에 넣지 않는다
 - 외부 DB 접속 문자열은 `apps/server/.env.cloud.local`에만 둔다
-- 실행 명령 (구현 후 확정): `docker compose up -d --wait` → `npm run migrate` → `npm run server` / `npm run web`
+- 로컬 실행 (루트에서): `docker compose up -d --wait` → `cp apps/server/.env.example apps/server/.env` (처음 한 번) → `npm run migrate` → `npm run server` / `npm run web`
+- 임시 데이터: `npm run seed:sample` (로컬 DB에서만 동작. 실제 데이터를 넣기 전에 관리자 화면에서 "(임시)" 승차 위치를 지운다)
+- 점검: `npm test` (입력 규칙), `ADMIN_PASSWORD=... npm run check:api` (실제 API 요청). 배포 서버는 `API_BASE=https://... npm run check:api -- --no-sample`
+- Windows Git Bash의 `curl`은 한글 인자를 깨뜨린다. 한글이 들어간 요청은 `check:api`나 Node로 보낸다 (`logs/troubleshooting.md`)
 - 점검 경로: `GET /health`, `GET /db-check`

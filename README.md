@@ -16,7 +16,7 @@
 | 기획 | [docs/01_PRD.md](docs/01_PRD.md) | v1 완료 (실제 사람 확인은 12/3 실험 때) |
 | 화면 설계 | [docs/기획/화면.md](docs/기획/화면.md) | 작성 전 |
 | 개발 스펙 | [docs/02_spec.md](docs/02_spec.md) | 확정 (F-01~F-04) |
-| 구현·배포 | - | 작성 전 |
+| 구현·배포 | `apps/` | 로컬 구현 완료 (임시 데이터), 배포 전 |
 | 스터디 | [docs/03_study.md](docs/03_study.md) | 작성 전 |
 | 회고 | [docs/04_retro.md](docs/04_retro.md) | 작성 전 |
 
@@ -52,4 +52,19 @@
 - **AI 활용**: Claude Code를 사용하며, 작업 규칙은 [CLAUDE.md](CLAUDE.md)에 정리했습니다. 기획 판단은 직접 하고, AI가 만든 코드는 설명을 듣고 검증한 뒤 반영합니다.
 
 ## 로컬 실행
-기술 스택이 정해지면 적습니다.
+Node 22.12 이상, Docker Desktop이 필요합니다. 모든 명령은 저장소 루트에서 실행합니다.
+
+```sh
+npm install --prefix apps/server
+npm install --prefix apps/web
+docker compose up -d --wait                       # DB(5432) + Adminer(8080)
+cp apps/server/.env.example apps/server/.env      # 처음 한 번
+npm run migrate                                   # 표 만들기
+npm run seed:sample                               # 개발용 임시 데이터 (선택)
+npm run server                                    # API 서버 :3000
+npm run web                                       # 화면 :5173 (다른 터미널)
+```
+
+- 찾기 화면: http://localhost:5173
+- 관리자 화면: http://localhost:5173/#admin (비밀번호는 `apps/server/.env`의 `ADMIN_PASSWORD`)
+- 점검: `npm test`, `ADMIN_PASSWORD=local-admin npm run check:api`

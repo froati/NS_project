@@ -1,0 +1,22 @@
+{
+  "name": "transfer-guide-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env index.js",
+    "start": "node index.js",
+    "start:cloud": "node migrate.js && node index.js",
+    "db:migrate": "node --env-file-if-exists=.env migrate.js",
+    "db:migrate:cloud": "node --env-file=.env.cloud.local migrate.js",
+    "seed:sample": "node --env-file-if-exists=.env scripts/seed-sample.js",
+    "check:api": "node scripts/check-api.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.12 <27"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "pg": "^8.16.0"
+  }
+}
