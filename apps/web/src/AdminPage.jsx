@@ -158,6 +158,7 @@ function PlatformAdmin({ platform, onUpdate, onDelete, onAddRoute, onDeleteRoute
 
   return (
     <article className="card admin-form">
+      <h2>{platform.label}</h2>
       {src ? <img src={src} alt={`${platform.label} 사진`} /> : <div className="photo-missing">사진 없음</div>}
       <label>사진 바꾸기 <input type="file" accept="image/jpeg,image/png" onChange={changePhoto} /></label>
       <label>승차 위치 이름 <input value={label} onChange={e => setLabel(e.target.value)} /></label>
@@ -180,7 +181,7 @@ function PlatformAdmin({ platform, onUpdate, onDelete, onAddRoute, onDeleteRoute
       </ul>
       <form onSubmit={addRoute} className="row">
         <input value={bus} onChange={e => setBus(e.target.value)} placeholder="버스 번호" aria-label="버스 번호" />
-        <input value={direction} onChange={e => setDirection(e.target.value)} placeholder="가는 방향 (예: ○○ 방면)" aria-label="가는 방향" />
+        <input value={direction} onChange={e => setDirection(e.target.value)} placeholder="가는 방향" aria-label="가는 방향" />
         <button type="submit" disabled={!bus.trim()}>연결</button>
       </form>
     </article>
