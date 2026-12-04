@@ -41,7 +41,7 @@ platforms (승차 위치)
 routes (버스 번호 → 승차 위치)
   id          serial PK
   platform_id int  → platforms.id (삭제 시 함께 삭제)
-  bus_number  text NOT NULL             예: 9707
+  bus_number  text NOT NULL             예: 9401
   direction   text                      진행 방향 메모. 예: 직진, ○○ 방면
   UNIQUE (platform_id, bus_number)
 ```
@@ -82,7 +82,7 @@ routes (버스 번호 → 승차 위치)
 - **완료 조건**:
   - [x] "서현역", "서현" 둘 다 같은 정류장으로 찾아진다 (2026-12-04 서울역에서 변경, `logs/decisions.md`)
   - [x] 등록된 버스 번호를 넣으면 S2로 이동한다
-  - [x] 버스 번호 앞뒤 공백은 무시된다 (" 9707 " = "9707")
+  - [x] 버스 번호 앞뒤 공백은 무시된다 (" 9401 " = "9401")
   - [x] 위 예외 네 가지가 각각 해당 문구로 보인다 (서버 오류 문구는 로컬에서 503을 꾸며 확인)
 - **상태**: 완료
 
