@@ -63,3 +63,43 @@
   - 사람이 보기 전에 **문제 두 개를 찾아 고쳤다**: 관리자 화면 카드에 제목이 없음, "가는 방향" 안내 글자가 360px에서 잘림 ([verification.md](logs/verification.md))
   - 처음 실행 때는 "확인" 버튼을 찾는 코드가 상태 줄의 "다시 확인" 버튼까지 잡아서 멈췄다. 정확히 일치하는 이름으로 찾도록 고쳐서 해결했다
 - **참고 자료**: [Playwright 문서 — Getting started](https://playwright.dev/docs/intro), [Playwright 문서 — Network (route)](https://playwright.dev/docs/network)
+
+## S-05: 비밀값은 코드가 아니라 환경변수로 넣는다
+
+- **몰랐던 것**: DB 접속 주소나 관리자 비밀번호 같은 값도 코드 안에 적어 두면 된다고 생각했다. 공개 저장소에 올리면 누구나 볼 수 있으니, 코드에는 이름만 두고 실제 값은 실행하는 곳(로컬 `.env`, Render 환경변수)에 따로 넣어야 한다는 것을 몰랐다.
+- **공부한 자료 / 방법**:
+  - 구현하면서 AI(Claude Code)에게 비밀값을 코드에 넣으면 안 되는 이유와 `.env` / `.env.example`의 차이를 설명 듣고, 서버가 값을 읽는 코드를 직접 읽었다 ([index.js](../apps/server/index.js) `process.env.ADMIN_PASSWORD`, [db.js](../apps/server/db.js) `process.env.DATABASE_URL`)
+- **서비스 적용** (F-03, F-04):
+  - 서버는 `DATABASE_URL`, `ADMIN_PASSWORD`, `ALLOWED_ORIGIN`을 환경변수에서만 읽는다
+  - 로컬은 `apps/server/.env`, Neon 접속 문자열은 `apps/server/.env.cloud.local`에 두고 둘 다 `.gitignore`로 막았다. 저장소에는 키 이름과 로컬용 값만 있는 [.env.example](../apps/server/.env.example)만 올렸다
+  - 배포에서는 Render 대시보드의 Environment에 같은 이름으로 실제 값을 넣었다
+  - 관리자 비밀번호는 화면 코드나 `VITE_` 변수에 넣지 않았다. 화면 코드는 브라우저에 그대로 내려가서 누구나 볼 수 있기 때문이다
+- **결과**:
+  - `git ls-files`로 확인한 결과, 추적되는 설정 파일은 `.env.example`과 `apps/web/.env.development`(`VITE_API_URL`만)뿐이고 Neon 접속 문자열은 없었다 ([verification.md](logs/verification.md) F-04)
+  - Render 배포 로그에 `관리자 비밀번호: 설정됨`이 찍혀, 값이 코드 없이 환경변수로 들어간 것을 확인했다
+
+## S-06: 서버를 켜기 전에 마이그레이션으로 DB 표를 맞춘다
+
+- **몰랐던 것**: DB 표는 한 번 만들면 끝이고, 바꾸려면 DB에 직접 들어가 고쳐야 한다고 생각했다. 표를 만들고 바꾸는 SQL을 번호 붙은 파일(마이그레이션)로 남겨 두고, 서버가 켜질 때 아직 적용하지 않은 파일만 차례로 실행하게 할 수 있다는 것을 몰랐다.
+- **공부한 자료 / 방법**:
+  - 구현하면서 AI(Claude Code)에게 마이그레이션이 무엇이고 왜 파일로 남기는지 설명 듣고, 실행 코드를 직접 읽었다 ([migrate.js](../apps/server/migrate.js), [package.json](../apps/server/package.json) `start:cloud`)
+- **서비스 적용** (F-04, 장소 변경):
+  - Render Start Command를 `npm run start:cloud`(`node migrate.js && node index.js`)로 정했다. 배포할 때마다 마이그레이션을 먼저 돌리고, 성공해야 서버가 켜진다
+  - [migrate.js](../apps/server/migrate.js)는 적용한 파일 이름을 `schema_migrations` 표에 남겨, 이미 적용한 파일은 건너뛰고 새 파일만 실행한다. 이미 적용한 파일의 내용을 고치면 멈춘다
+  - 장소를 서울역에서 서현역으로 바꿀 때, DB를 직접 고치지 않고 새 파일 [002_seohyeon_stop.sql](../apps/server/migrations/002_seohyeon_stop.sql)을 만들었다
+- **결과**:
+  - 첫 배포 때 Render 로그에 `적용: 001_init.sql`이 찍히고 Neon에 표가 만들어졌다 ([verification.md](logs/verification.md))
+  - 장소 변경 배포(커밋 `6421b46`) 때 Render 로그에서 `002_seohyeon_stop.sql`이 적용되어, 서울역 정류장이 지워지고 `서현역 (서울 방면)`이 생긴 것을 확인했다
+  - Docker가 꺼져 있어 002는 로컬에서 먼저 돌려 보지 못했다 ([04_retro.md](04_retro.md) 3절)
+
+## S-07: 배포된 서버가 어떤 코드인지 `/health`로 확인한다
+
+- **몰랐던 것**: GitHub에 푸시하면 배포된 서버도 당연히 최신 코드라고 생각했다. 배포된 서버에 실제로 어떤 커밋이 올라가 있는지 따로 확인할 수 있고, 확인해야 한다는 것을 몰랐다.
+- **공부한 자료 / 방법**:
+  - 장소 변경 뒤에도 배포 화면이 예전 상태로 보여서, AI(Claude Code)와 원인을 찾으며 `/health` 코드와 Render가 넣어 주는 환경변수 `RENDER_GIT_COMMIT`에 대해 설명 들었다 ([index.js](../apps/server/index.js) `/health`)
+- **서비스 적용** (F-04):
+  - `/health`가 `commit`(Render가 배포한 커밋), `startedAt`(서버가 켜진 시각), `adminConfigured`(관리자 비밀번호 설정 여부)를 돌려준다
+  - 배포를 확인할 때 이 `commit` 값을 로컬의 `git log`, `git fetch` 결과와 비교한다
+- **결과**:
+  - `commit` 값이 내 최신 커밋과 달라서, 정류장을 바꾸는 커밋이 GitHub에 올라가지 않았다는 것을 찾았다. 다시 푸시한 뒤 `commit` 값이 바뀌고 002 마이그레이션이 적용된 것을 확인했다 ([04_retro.md](04_retro.md) 3절)
+  - 제출 전(2026-12-04)에도 배포 서버 `/health`가 `ok: true`, `adminConfigured: true`로 응답했다
