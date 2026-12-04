@@ -31,7 +31,7 @@ export default function SearchPage() {
 
   return (
     <section>
-      <p className="eyebrow">서현역 정류장</p>
+      <p className="eyebrow">서현역 · 서울 방면</p>
       <h1>내 버스, 어디서 타요?</h1>
       <p className="lead">정류장 이름과 버스 번호를 넣으면 타는 곳 사진을 보여 드려요.</p>
       <form onSubmit={search} className="search">
