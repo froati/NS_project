@@ -8,6 +8,7 @@
 - **몰랐던 것**: 서버에 사진 파일을 저장하면 계속 남아 있을 거라고 생각했다. Render 무료 서버는 다시 배포하거나 재시작하면 서버 디스크에 저장한 파일이 지워진다는 것을 몰랐다.
 - **공부한 자료 / 방법**:
   - 구현하면서 AI(Claude Code)에게 "사진을 서버 폴더에 저장하면 안 되는 이유"를 설명 듣고, 사진 저장 코드를 직접 읽었다 ([index.js](../apps/server/index.js) 사진 API, [001_init.sql](../apps/server/migrations/001_init.sql))
+  - Render 문서(Persistent Disks)를 직접 읽고, Render 서버에는 사진을 파일로 저장해 둘 수 없다는 것을 알았다
   - 서버를 끄고 다시 켠 뒤 사진이 남아 있는지 직접 확인하는 것으로 이해한 내용을 검증했다
 - **서비스 적용** (F-03):
   - 사진을 서버 폴더가 아니라 **DB(PostgreSQL)의 `bytea` 열**에 저장했다 ([001_init.sql](../apps/server/migrations/001_init.sql) `platforms.photo`)
