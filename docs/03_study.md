@@ -1,7 +1,7 @@
 # 스터디 문서
 
 > 항목마다 **몰랐던 것 → 공부한 자료와 방법 → 서비스에 적용한 과정과 결과** 순서로 정리한다.
-> 공부 방법은 공통으로 **구현하면서 AI에게 설명을 듣고 코드를 직접 읽는 방식**이었다. 항목마다 붙인 참고 자료는 아직 읽지 않았다.
+> 공부 방법은 공통으로 **구현하면서 AI에게 설명을 듣고 코드를 직접 읽는 방식**이었다. 참고 자료 중 직접 읽은 것은 S-01의 Render 문서(Persistent Disks)이고, 나머지는 아직 읽지 않았다.
 
 ## S-01: 무료 서버는 재시작하면 올린 파일이 사라진다
 
@@ -17,7 +17,7 @@
 - **결과**:
   - 로컬에서 서버를 끄고 다시 켠 뒤에도 사진과 정보가 그대로 조회됐다 ([verification.md](logs/verification.md) F-03)
   - 배포 서버(Render)에서도 재배포 뒤에 사진이 그대로 남아 있는 것을 본인이 확인했다
-- **참고 자료**: [Render 문서 — Persistent Disks](https://render.com/docs/disks), [PostgreSQL 문서 — Binary Data Types](https://www.postgresql.org/docs/current/datatype-binary.html)
+- **참고 자료**: [Render 문서 — Persistent Disks](https://render.com/docs/disks) (읽음), [PostgreSQL 문서 — Binary Data Types](https://www.postgresql.org/docs/current/datatype-binary.html)
 
 ## S-02: 파일 형식은 파일의 첫 바이트로 확인한다
 
