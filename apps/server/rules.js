@@ -5,7 +5,7 @@ export const MAX_PHOTO_BYTES = 1024 * 1024 // 1MB (02_spec.md F-03)
 
 export const MESSAGES = Object.freeze({
   missingInput: '정류장 이름과 버스 번호를 모두 입력해 주세요',
-  stopNotFound: '아직 안내하지 않는 정류장이에요. 지금은 서울역 환승 정류장만 안내해요',
+  stopNotFound: '아직 안내하지 않는 정류장이에요. 지금은 서현역 정류장만 안내해요',
   busNotFound: (stop, bus) => `${stop}에서 ${bus}번 버스 정보를 찾지 못했어요. 번호를 확인해 주세요`,
   serverError: '잠시 후 다시 시도해 주세요',
   wrongPassword: '관리자 비밀번호가 맞지 않아요',

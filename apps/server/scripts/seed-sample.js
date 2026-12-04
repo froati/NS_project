@@ -1,4 +1,4 @@
-// 개발용 임시 데이터. 실제 서울역 정보가 아니다.
+// 개발용 임시 데이터. 실제 정류장 정보가 아니다.
 // 현장 확인 전(2026-12-02 이전)에 F-01~F-03을 만들고 시험하려고 넣는다.
 // 실제 데이터는 관리자 화면(S3)으로 넣고, 그 전에 이 임시 데이터는 관리자 화면에서 지운다.
 // 로컬 Docker DB에서만 실행된다. (Neon에 임시 데이터가 들어가지 않게)
@@ -58,7 +58,7 @@ const pool = makePool()
 const client = await pool.connect()
 try {
   await client.query('BEGIN')
-  const stop = await client.query("SELECT id FROM stops WHERE name = '서울역버스환승센터'")
+  const stop = await client.query("SELECT id FROM stops WHERE name = '서현역'")
   if (!stop.rowCount) throw Error('정류장이 없습니다. 먼저 npm run migrate 를 실행하세요')
   await client.query("DELETE FROM platforms WHERE label LIKE '%(임시)'")
   for (const p of SAMPLE) {

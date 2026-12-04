@@ -37,18 +37,18 @@ let r = await search('', '101')
 check('F-01 빈 입력 → 400 안내', r.status === 400 && r.json?.code === 'MISSING_INPUT')
 r = await search('강남역', '101')
 check('F-01 없는 정류장 → 404 안내', r.status === 404 && r.json?.code === 'STOP_NOT_FOUND')
-r = await search('서울역', 'ZZZ999')
+r = await search('서현역', 'ZZZ999')
 check('F-01 없는 버스 → 404 안내', r.status === 404 && r.json?.code === 'BUS_NOT_FOUND')
 
 if (useSample) {
   // 임시 데이터 기준 (scripts/seed-sample.js)
-  const a = await search('서울역', '101')
-  const b = await search('서울역버스환승센터', '101')
-  check('F-01 "서울역", "서울역버스환승센터" 둘 다 같은 정류장', a.status === 200 && b.status === 200 && a.json.stop.id === b.json.stop.id)
-  r = await search(' 서울역 ', ' 101 ')
+  const a = await search('서현역', '101')
+  const b = await search('서현', '101')
+  check('F-01 "서현역", "서현" 둘 다 같은 정류장', a.status === 200 && b.status === 200 && a.json.stop.id === b.json.stop.id)
+  r = await search(' 서현역 ', ' 101 ')
   check('F-01 앞뒤 공백 무시', r.status === 200 && r.json.bus === '101')
   check('F-02 다른 승차 위치 이름도 함께 온다', a.json?.others?.length >= 1)
-  r = await search('서울역', '102')
+  r = await search('서현역', '102')
   check('F-01 한 버스가 두 승차 위치에 서면 둘 다 온다', r.status === 200 && r.json.matches.length === 2)
   const photo = a.json?.matches?.[0]?.photoUrl
   const p = photo ? await call(photo) : { status: 0, type: '' }
@@ -77,7 +77,7 @@ if (!ADMIN) {
     check('F-03 버스 연결 → 201', route.status === 201, route.status)
     const dup = await call('/api/admin/routes', { method: 'POST', admin: ADMIN, body: { platformId: id, busNumber: 'test1' } })
     check('F-03 같은 버스 두 번 연결 → 409', dup.status === 409, dup.status)
-    r = await search('서울역', 'TEST1')
+    r = await search('서현역', 'TEST1')
     check('F-03 등록한 내용이 찾기에 바로 반영', r.status === 200 && r.json.matches[0].id === id)
     const bad = await call(`/api/admin/platforms/${id}`, { method: 'PUT', admin: ADMIN, body: { photo: Buffer.from('not an image').toString('base64') } })
     check('F-03 jpg/png가 아닌 사진 → 415', bad.status === 415, bad.status)
@@ -86,7 +86,7 @@ if (!ADMIN) {
     check('F-03 1MB 넘는 사진 → 413', tooBig.status === 413, tooBig.status)
     const del = await call(`/api/admin/platforms/${id}`, { method: 'DELETE', admin: ADMIN })
     check('F-03 승차 위치 삭제 (점검용 정리)', del.status === 200, del.status)
-    r = await search('서울역', 'TEST1')
+    r = await search('서현역', 'TEST1')
     check('F-03 삭제하면 찾기에서도 사라짐', r.status === 404)
   }
 }

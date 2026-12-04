@@ -5,7 +5,7 @@ import { request, photoSrc } from './api.js'
 const MISSING = '정류장 이름과 버스 번호를 모두 입력해 주세요'
 
 export default function SearchPage() {
-  const [stop, setStop] = useState('서울역')
+  const [stop, setStop] = useState('서현역')
   const [bus, setBus] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -31,13 +31,13 @@ export default function SearchPage() {
 
   return (
     <section>
-      <p className="eyebrow">서울역 환승 정류장</p>
-      <h1>내 버스, 어느 쪽에서 타요?</h1>
-      <p className="lead">정류장 이름과 버스 번호를 넣으면 타는 쪽 사진을 보여 드려요.</p>
+      <p className="eyebrow">서현역 정류장</p>
+      <h1>내 버스, 어디서 타요?</h1>
+      <p className="lead">정류장 이름과 버스 번호를 넣으면 타는 곳 사진을 보여 드려요.</p>
       <form onSubmit={search} className="search">
         <label>
           정류장 이름
-          <input value={stop} onChange={e => setStop(e.target.value)} placeholder="예: 서울역" />
+          <input value={stop} onChange={e => setStop(e.target.value)} placeholder="예: 서현역" />
         </label>
         <label>
           버스 번호
