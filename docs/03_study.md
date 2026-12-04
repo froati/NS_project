@@ -44,7 +44,7 @@
 - **결과**:
   - 사전 요청 응답에 `Access-Control-Allow-Headers: Content-Type, X-Admin-Password`가 오는 것을 확인했다
   - 화면(5173번 포트)에서 서버(3000번 포트)로 관리자 등록·삭제가 동작했다 (화면 점검)
-  - 배포 후에는 `ALLOWED_ORIGIN`을 Vercel 주소로 바꿔야 한다. 배포 환경 확인은 (미확인)
+  - 배포 후 Render의 `ALLOWED_ORIGIN`에 Vercel 주소를 넣고 다시 배포했다. 배포 환경에서 Vercel 주소는 허용되고 다른 주소는 막히는 것을 확인했다 ([04_retro.md](04_retro.md) 3절)
 - **참고 자료**: [MDN — 교차 출처 리소스 공유 (CORS)](https://developer.mozilla.org/ko/docs/Web/HTTP/CORS)
 
 ## S-04: Playwright로 화면 자동 점검
