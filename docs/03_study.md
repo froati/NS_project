@@ -16,7 +16,7 @@
   - 결정 이유는 [decisions.md](logs/decisions.md) "기술 스택 결정"에 남겼다
 - **결과**:
   - 로컬에서 서버를 끄고 다시 켠 뒤에도 사진과 정보가 그대로 조회됐다 ([verification.md](logs/verification.md) F-03)
-  - 배포 서버(Render)에서 재배포 후에도 남는지는 (미확인)
+  - 배포 서버(Render)에서도 재배포 뒤에 사진이 그대로 남아 있는 것을 본인이 확인했다
 - **참고 자료**: [Render 문서 — Persistent Disks](https://render.com/docs/disks), [PostgreSQL 문서 — Binary Data Types](https://www.postgresql.org/docs/current/datatype-binary.html)
 
 ## S-02: 파일 형식은 파일의 첫 바이트로 확인한다
